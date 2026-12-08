@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YamlGuard — 100% Offline Docker Compose &amp; Kubernetes Auditor</title>
+  <meta name="description" content="Audit and harden docker-compose.yml and Kubernetes manifests in your browser. Nothing is uploaded.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>YamlGuard</h1>
+      <span class="pill">100% Local · Zero Uploads</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="btn-example-compose">Compose Example</button>
+      <button type="button" id="btn-example-k8s">Kubernetes Example</button>
+      <button type="button" id="btn-copy-md">Copy Markdown Report</button>
+      <button type="button" class="primary" id="btn-download-hardened">Download Hardened YAML</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <h2>Manifest Input (Docker Compose / K8s)</h2>
+        <div class="toolbar">
+          <input type="file" id="file-input" accept=".yml,.yaml,.txt" class="hidden">
+          <button type="button" id="btn-upload">Load .yml file</button>
+          <button type="button" id="btn-clear">Clear</button>
+        </div>
+      </div>
+      <div class="dropzone" id="dropzone">
+        <textarea id="yaml-input" spellcheck="false" placeholder="Paste or drag &amp; drop a docker-compose.yml or Kubernetes YAML here..."></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="summary-bar">
+        <div class="score-box" id="score-box">
+          <span class="num" id="score-num">--</span>
+          <span class="lbl">Score</span>
+        </div>
+        <div>
+          <div style="font-weight:700;margin-bottom:6px;" id="type-label">Ready</div>
+          <div class="counts" id="counts"></div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="findings">Findings</button>
+        <button type="button" class="tab" data-tab="diff">Auto-Fix Diff</button>
+        <button type="button" class="tab" data-tab="hardened">Hardened YAML</button>
+      </nav>
+
+      <div class="tab-panel" id="panel-findings">
+        <div id="findings-list"></div>
+      </div>
+
+      <div class="tab-panel hidden" id="panel-diff">
+        <pre class="code-view" id="diff-view"></pre>
+      </div>
+
+      <div class="tab-panel hidden" id="panel-hardened">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+          <button type="button" id="btn-copy-hardened">Copy Hardened YAML</button>
+        </div>
+        <pre class="code-view" id="hardened-view"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Runs completely offline in your browser. Zero network requests, zero tracking.</span>
+    <span>Free and open source (MIT) · <a href="https://github.com/tofusito/yamlguard">Source on GitHub</a> · made by <a href="https://github.com/tofusito">tofusito</a></span>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="auditor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
